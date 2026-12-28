@@ -129,6 +129,9 @@ def ensure_settings_saveable(settings) -> None:
 	if not settings.get("primary_language"):
 		settings.set("primary_language", frappe.db.get_value("Language", {"name": "en"}) or "en")
 
+	if not settings.get("country"):
+		settings.set("country", frappe.db.get_value("Country", {}, "name"))
+
 
 def save_scope_role_setting(value: str | None):
 	"""Set the field through a real document save, so `validate()` runs."""
