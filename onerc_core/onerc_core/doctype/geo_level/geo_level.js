@@ -54,7 +54,9 @@ function render_hierarchy(frm) {
 
 	if (!ladder.length) {
 		field.$wrapper.html(
-			`<div class="text-muted">${__("No active levels yet. This one is the first rung.")}</div>`
+			`<div class="text-muted">${__(
+				"No active levels yet. This one is the first rung."
+			)}</div>`
 		);
 		return;
 	}

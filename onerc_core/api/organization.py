@@ -22,18 +22,11 @@ def update_organization_settings(**kwargs):
 		settings.save()
 		frappe.db.commit()
 
-		return {
-			"success": True,
-			"message": _("Organization settings updated successfully")
-		}
+		return {"success": True, "message": _("Organization settings updated successfully")}
 
 	except Exception as e:
-		frappe.log_error(f"Error updating organization settings: {str(e)}")
-		return {
-			"success": False,
-			"message": _("Failed to update organization settings"),
-			"error": str(e)
-		}
+		frappe.log_error(f"Error updating organization settings: {e!s}")
+		return {"success": False, "message": _("Failed to update organization settings"), "error": str(e)}
 
 
 @frappe.whitelist(allow_guest=True)
@@ -72,7 +65,7 @@ def get_organization_settings():
 		}
 
 	except Exception as e:
-		frappe.log_error(f"Error fetching organization settings: {str(e)}")
+		frappe.log_error(f"Error fetching organization settings: {e!s}")
 		# Return None values if settings don't exist
 		return {
 			"organization_name": None,

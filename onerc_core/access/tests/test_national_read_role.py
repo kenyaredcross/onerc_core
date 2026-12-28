@@ -26,7 +26,10 @@ NONEXISTENT_ROLE = "ACC-TEST National Role That Does Not Exist"
 
 
 def national_registration() -> dict:
-	return {**fixtures.registration(fixtures.APPROVER_ROLE), NATIONAL_READ_ROLE_SETTING_KEY: fixtures.SCOPE_ROLE_SETTING}
+	return {
+		**fixtures.registration(fixtures.APPROVER_ROLE),
+		NATIONAL_READ_ROLE_SETTING_KEY: fixtures.SCOPE_ROLE_SETTING,
+	}
 
 
 class NationalReadRoleTestCase(IntegrationTestCase):
@@ -40,7 +43,8 @@ class NationalReadRoleTestCase(IntegrationTestCase):
 
 		cls.tree = fixtures.build_tree()
 		cls.records = {
-			key: fixtures.make_record(key, cls.tree[key]) for key in ("county_a", "ward_a1", "county_b", "county_c")
+			key: fixtures.make_record(key, cls.tree[key])
+			for key in ("county_a", "ward_a1", "county_b", "county_c")
 		}
 		cls.records["unplaced"] = fixtures.make_record("unplaced", None)
 

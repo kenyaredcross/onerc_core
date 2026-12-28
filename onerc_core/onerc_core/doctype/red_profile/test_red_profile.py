@@ -227,9 +227,7 @@ class IntegrationTestRedProfile(IntegrationTestCase):
 		meta = frappe.get_meta("Red Profile")
 
 		for fieldname in ("nationality", "country", "citizenship_country"):
-			self.assertIsNone(
-				meta.get_field(fieldname), f"{fieldname} duplicates country_of_citizenship"
-			)
+			self.assertIsNone(meta.get_field(fieldname), f"{fieldname} duplicates country_of_citizenship")
 
 	def test_residence_shapes_are_on_the_profile(self):
 		meta = frappe.get_meta("Red Profile")

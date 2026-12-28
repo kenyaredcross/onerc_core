@@ -32,8 +32,14 @@ def get_faq_list(category=None, search=None):
 		filters=filters,
 		or_filters=or_filters,
 		fields=[
-			"name", "question", "answer", "category",
-			"sort_order", "helpful", "not_helpful", "published_on",
+			"name",
+			"question",
+			"answer",
+			"category",
+			"sort_order",
+			"helpful",
+			"not_helpful",
+			"published_on",
 		],
 		order_by="sort_order asc, published_on desc",
 	)

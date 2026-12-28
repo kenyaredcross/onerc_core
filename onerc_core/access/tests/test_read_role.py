@@ -26,7 +26,10 @@ NONEXISTENT_ROLE = "ACC-TEST Reading Role That Does Not Exist"
 
 
 def reading_registration() -> dict:
-	return {**fixtures.registration(fixtures.APPROVER_ROLE), READ_ROLE_SETTING_KEY: fixtures.SCOPE_ROLE_SETTING}
+	return {
+		**fixtures.registration(fixtures.APPROVER_ROLE),
+		READ_ROLE_SETTING_KEY: fixtures.SCOPE_ROLE_SETTING,
+	}
 
 
 class ReadRoleTestCase(IntegrationTestCase):
@@ -40,7 +43,8 @@ class ReadRoleTestCase(IntegrationTestCase):
 
 		cls.tree = fixtures.build_tree()
 		cls.records = {
-			key: fixtures.make_record(key, cls.tree[key]) for key in ("county_a", "ward_a1", "county_b", "county_c")
+			key: fixtures.make_record(key, cls.tree[key])
+			for key in ("county_a", "ward_a1", "county_b", "county_c")
 		}
 
 		# The county officer acts in County A. The regional reader holds the

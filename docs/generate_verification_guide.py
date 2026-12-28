@@ -1705,11 +1705,7 @@ def build():
 		"frappe.db.get_value('Geo Level', 'GUIDE-3', 'is_lowest_level')\n"
 		"frappe.get_all('Geo Level', filters={'is_active':1,'is_lowest_level':1}, pluck='name')"
 	)
-	g.observed(
-		"Lowest Level Moved: GUIDE-3 is no longer the lowest level. GUIDE-4 is.\n"
-		"0\n"
-		"['GUIDE-4']"
-	)
+	g.observed("Lowest Level Moved: GUIDE-3 is no longer the lowest level. GUIDE-4 is.\n0\n['GUIDE-4']")
 	g.expected(
 		"No refusal. GUIDE-4 takes the marker and GUIDE-3 loses it in the same save.",
 		bullets=(
