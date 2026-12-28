@@ -39,6 +39,10 @@ class IntegrationTestRedProfile(IntegrationTestCase):
 		super().setUpClass()
 		fixtures.reset()
 
+		# The setup wizard fills the vocabulary, and a new test site has not run it.
+		if not frappe.db.exists("Gender", "Female"):
+			frappe.get_doc({"doctype": "Gender", "gender": "Female"}).insert()
+
 	def _make(self, **kwargs):
 		name = fixtures.make_profile(**kwargs)
 		self.addCleanup(frappe.delete_doc, "Red Profile", name, force=True)
@@ -223,9 +227,7 @@ class IntegrationTestRedProfile(IntegrationTestCase):
 		meta = frappe.get_meta("Red Profile")
 
 		for fieldname in ("nationality", "country", "citizenship_country"):
-			self.assertIsNone(
-				meta.get_field(fieldname), f"{fieldname} duplicates country_of_citizenship"
-			)
+			self.assertIsNone(meta.get_field(fieldname), f"{fieldname} duplicates country_of_citizenship")
 
 	def test_residence_shapes_are_on_the_profile(self):
 		meta = frappe.get_meta("Red Profile")

@@ -67,9 +67,16 @@ def get_feedback_list(status=None, feedback_type=None, page=1, page_size=20):
 		"Feedback",
 		filters=filters,
 		fields=[
-			"name", "subject", "feedback_type", "status",
-			"submitted_by", "full_name", "email",
-			"submission_date", "reviewed_by", "reviewed_on",
+			"name",
+			"subject",
+			"feedback_type",
+			"status",
+			"submitted_by",
+			"full_name",
+			"email",
+			"submission_date",
+			"reviewed_by",
+			"reviewed_on",
 			"attachment",
 		],
 		order_by="submission_date desc",
@@ -83,13 +90,11 @@ def get_feedback_list(status=None, feedback_type=None, page=1, page_size=20):
 @frappe.whitelist()
 def update_feedback(name, status, reviewer_notes=None):
 	"""Update the status of a Feedback record"""
-	frappe.only_for("LH Admin" ,"System Manager")
+	frappe.only_for("LH Admin", "System Manager")
 
 	allowed_statuses = ("Reviewed", "Resolved", "Closed")
 	if status not in allowed_statuses:
-		frappe.throw(
-			_("Invalid status. Allowed values: {0}").format(", ".join(allowed_statuses))
-		)
+		frappe.throw(_("Invalid status. Allowed values: {0}").format(", ".join(allowed_statuses)))
 
 	doc = frappe.get_doc("Feedback", name)
 	doc.status = status

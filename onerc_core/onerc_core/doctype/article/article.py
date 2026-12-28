@@ -7,7 +7,6 @@ import frappe
 from frappe.model.document import Document
 from frappe.utils import get_datetime, now, now_datetime
 
-
 WORDS_PER_MINUTE = 200
 
 
@@ -25,9 +24,7 @@ class Article(Document):
 		base = slugify(self.title)
 		slug = base
 		i = 2
-		while frappe.db.exists(
-			"Article", {"slug": slug, "name": ["!=", self.name or ""]}
-		):
+		while frappe.db.exists("Article", {"slug": slug, "name": ["!=", self.name or ""]}):
 			slug = f"{base}-{i}"
 			i += 1
 		self.slug = slug
@@ -48,7 +45,6 @@ class Article(Document):
 	def set_published_on(self):
 		if self.status == "Published" and not self.published_on:
 			self.published_on = now()
-
 
 	def set_meta_defaults(self):
 		if not self.meta_title:
